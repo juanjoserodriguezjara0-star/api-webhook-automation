@@ -1,0 +1,10 @@
+{
+  "event_id": "evt_demo_001",
+  "event_type": "order.created",
+  "data": {
+    "order_id": "ORD-DEMO-001",
+    "amount": "129900.00",
+    "currency": "COP",
+    "status": "paid"
+  }
+}

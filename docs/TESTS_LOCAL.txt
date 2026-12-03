@@ -1,0 +1,40 @@
+test_events_endpoint_returns_saved_events (test_http_api.HttpApiTests.test_events_endpoint_returns_saved_events) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "POST /webhooks/orders HTTP/1.1" 201 -
+127.0.0.1 - - [03/Dec/2026 19:21:24] "GET /api/events?limit=10 HTTP/1.1" 200 -
+ok
+test_events_limit_is_validated (test_http_api.HttpApiTests.test_events_limit_is_validated) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "GET /api/events?limit=1000 HTTP/1.1" 400 -
+ok
+test_health_route (test_http_api.HttpApiTests.test_health_route) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "GET /health HTTP/1.1" 200 -
+ok
+test_unknown_route_returns_404 (test_http_api.HttpApiTests.test_unknown_route_returns_404) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "GET /not-a-route HTTP/1.1" 404 -
+ok
+test_webhook_accepts_signed_event (test_http_api.HttpApiTests.test_webhook_accepts_signed_event) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "POST /webhooks/orders HTTP/1.1" 201 -
+ok
+test_webhook_rejects_bad_signature (test_http_api.HttpApiTests.test_webhook_rejects_bad_signature) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "POST /webhooks/orders HTTP/1.1" 401 -
+ok
+test_webhook_returns_duplicate_for_replayed_event (test_http_api.HttpApiTests.test_webhook_returns_duplicate_for_replayed_event) ... 127.0.0.1 - - [03/Dec/2026 19:21:24] "POST /webhooks/orders HTTP/1.1" 201 -
+127.0.0.1 - - [03/Dec/2026 19:21:24] "POST /webhooks/orders HTTP/1.1" 200 -
+ok
+test_malformed_signature_is_rejected (test_webhook_service.SignatureTests.test_malformed_signature_is_rejected) ... ok
+test_modified_body_is_rejected (test_webhook_service.SignatureTests.test_modified_body_is_rejected) ... ok
+test_valid_signature_is_accepted (test_webhook_service.SignatureTests.test_valid_signature_is_accepted) ... ok
+test_boolean_amount_is_rejected (test_webhook_service.WebhookProcessorTests.test_boolean_amount_is_rejected) ... ok
+test_concurrent_replays_only_insert_one_event (test_webhook_service.WebhookProcessorTests.test_concurrent_replays_only_insert_one_event) ... ok
+test_constructor_rejects_short_secret (test_webhook_service.WebhookProcessorTests.test_constructor_rejects_short_secret) ... ok
+test_duplicate_event_is_not_saved_twice (test_webhook_service.WebhookProcessorTests.test_duplicate_event_is_not_saved_twice) ... ok
+test_event_id_is_required (test_webhook_service.WebhookProcessorTests.test_event_id_is_required) ... ok
+test_events_are_listed_newest_first (test_webhook_service.WebhookProcessorTests.test_events_are_listed_newest_first) ... ok
+test_invalid_currency_is_rejected (test_webhook_service.WebhookProcessorTests.test_invalid_currency_is_rejected) ... ok
+test_invalid_json_returns_400 (test_webhook_service.WebhookProcessorTests.test_invalid_json_returns_400) ... ok
+test_invalid_signature_returns_401 (test_webhook_service.WebhookProcessorTests.test_invalid_signature_returns_401) ... ok
+test_json_numeric_amount_is_supported (test_webhook_service.WebhookProcessorTests.test_json_numeric_amount_is_supported) ... ok
+test_large_body_is_rejected (test_webhook_service.WebhookProcessorTests.test_large_body_is_rejected) ... ok
+test_non_object_json_is_rejected (test_webhook_service.WebhookProcessorTests.test_non_object_json_is_rejected) ... ok
+test_unhashable_event_type_and_status_are_rejected_cleanly (test_webhook_service.WebhookProcessorTests.test_unhashable_event_type_and_status_are_rejected_cleanly) ... ok
+test_unknown_event_type_is_rejected (test_webhook_service.WebhookProcessorTests.test_unknown_event_type_is_rejected) ... ok
+test_valid_event_is_saved (test_webhook_service.WebhookProcessorTests.test_valid_event_is_saved) ... ok
+test_zero_or_negative_amount_is_rejected (test_webhook_service.WebhookProcessorTests.test_zero_or_negative_amount_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.735s
+
+OK
